@@ -58,20 +58,38 @@ Nb. Door *open* toe te voegen aan een *details* element kun je deze standaard op
   ### Bevindingen
 
 1. Screenreaders werken niet altijd goed
-Niet alle teksten, knoppen en koppen worden consistent en correct voorgelezen door screenreaders. Voor mensen die blind of slechtziend zijn, vormt dit een groot probleem. Als een screenreader bijvoorbeeld een knop niet als “klikbare knop” herkent, weet de gebruiker niet dat er actie mogelijk is. Ook kan het zijn dat de volgorde van informatie verkeerd wordt doorgegeven, waardoor de context verloren gaat en bezoekers moeite hebben om de pagina te begrijpen.
-Voorbeeld: Een belangrijke melding of foutmelding die alleen visueel wordt weergegeven, wordt door een screenreader niet herkend, waardoor een gebruiker een cruciaal onderdeel van de site mist.
+
+Screenreaders vertalen de visuele inhoud van een website naar gesproken tekst. Wanneer code niet goed is opgebouwd, hebben deze hulpmiddelen moeite om de informatie op de juiste manier te interpreteren. Hierdoor kunnen bijvoorbeeld blinden of slechtzienden de pagina niet goed begrijpen.
+
+Op de Pathé websites worden teksten, koppen, knoppen en links niet goed geschreven met de juiste HTML-elementen. Daardoor kan een screenreader niet herkennen wat een knop doet of hoe de structuur van de pagina in elkaar zit. De problemen die ik vaak zie op de website zijn dat knoppen gebouwd met <div> of <span> in plaats van <button>, waardoor ze niet als interactief worden herkend.
+
+Ook zijn koppen niet in logische volgorde geschreven. waardoor de inhoudsstructuur onduidelijk wordt. Ik kwam er wel achter dat dit op sommige plekken op de website ook niet anders kan, maar op sommige plekken moest wel nog bijvoorbeeld een <h2> toegevoegd worden.
+
+Het uiteindelijke gevolg van deze punten is dat mensen die blind of slechtziend zijn belangrijke informatie missen of de website is niet t ebegrijpen voor hun. Ze weten niet welke onderdelen aanklikbaar zijn, of wat de volgorde van content op de website is. Dit kan leiden tot verwarring of het compleet missen van belangrijke functies.
+
 
 2. Navigeren met toetsenbord is moeilijk
-Niet iedereen gebruikt een muis; sommige mensen navigeren uitsluitend met het toetsenbord, bijvoorbeeld via de Tab-toets. Op veel websites is de focusindicator (het blauwe randje of highlight dat laat zien welk element geselecteerd is) soms onzichtbaar of ontbreekt volledig. Daarnaast kan de tabvolgorde niet logisch zijn: een gebruiker kan dan van een kop direct naar een knop springen zonder eerst door de inhoud te gaan, of moet onnodig veel stappen nemen om bij belangrijke informatie te komen.
-Gevolg: Mensen die blind, slechtziend of motorisch beperkt zijn, raken sneller de weg kwijt op de site en kunnen functionaliteiten niet goed gebruiken.
+
+Veel mensen met een motorische beperking of blindheid kunnen alleen navigeren met het toetsenbord. Toetsenbordnavigatie werkt vooral met de Tab-, Enter- en pijltjestoetsen. Hiervoor heeft de website niet genoeg hulp geboden om dit soepel te laten verlopen.Omdat de website hier niet goed op voorbereid is, kan de gebruiker makkelijk vastlopen.
+
+Dit komt vooral omdat de focusindicator (blauwe randje of highlight) onzichtbaar is of verwijderd is via CSS. De dropdownmenu’s en pop-ups sluiten ook niet goed af of zijn niet bereikbaar zonder muis. Het gevolg hiervoor is dat gebruikers die blind, slechtziend of motorisch beperkt zijn, niet efficiënt kunnen navigeren. Ze raken de context kwijt, weten niet waar de focus is, of kunnen niet alle functies gebruiken. Een oplossing hiervoor zou een duidelijke focusstijl maken zijn en deze toevoegen op mijn website
 
 3. Tekst is soms slecht leesbaar
-Goede leesbaarheid is cruciaal voor iedereen, maar vooral voor mensen met een visuele beperking. Op sommige delen van de website is het kleurcontrast tussen tekst en achtergrond te laag. Hierdoor wordt de tekst lastig te onderscheiden, vooral voor mensen met verminderd zicht of kleurenblindheid. Ook kan de tekstgrootte of het lettertype invloed hebben: te kleine letters of te dunne lijnen maken lezen moeilijker.
-Voorbeeld: Lichtgrijze tekst op een witte achtergrond of gele tekst op een lichtgele achtergrond kan voor veel mensen praktisch onleesbaar zijn.
+
+Leesbaarheid is heel belangrijk voor iedereen die de website bezoekt, maar vooral voor mensen met een visuele beperking of dyslexie. Op veel websites is het kleurcontrast tussen tekst en achtergrond niet groot genoeg, of de tekst is te klein, te dun of te dicht op elkaar geplaatst. Hierdoor wordt de leesbaarheid al snel slechter. Ik zie dit op de website van de Pathé ook af en toe voorkomen. Over het algemeen is de leesbaarheid wel voldoende.
 
 4. Afbeeldingen missen beschrijving
-Veel afbeeldingen hebben geen alternatieve tekst (alt-tekst), waardoor screenreaders niet kunnen uitleggen wat er op de afbeelding staat. Voor mensen die blind zijn, betekent dit dat belangrijke visuele informatie verloren gaat. Ook zoekmachines gebruiken alt-teksten om afbeeldingen te begrijpen, dus ontbrekende beschrijvingen beïnvloeden zowel toegankelijkheid als SEO.
-Voorbeeld: Een afbeelding van een product of een instructie zonder alt-tekst maakt het onmogelijk voor een screenreader-gebruiker om te begrijpen wat er getoond wordt, waardoor de informatie onvolledig is.
+
+Afbeeldingen zonder alt-tekst is het meest voorkomende toegankelijkheidsproblemen op de website. De alt-tekst beschrijft de inhoud of functie van een afbeelding voor mensen die deze niet kunnen zien. Alle beschrijvingen hebben niet zoveel te maken met de foto's en zijn vooral een soort geheugensteuntjes voor de codeurs wat ze inhouden. Hierdoor kunnen blinden en slechtzienden nooit begrijpen wat voor afbeelding zich bevindt op de website.
+
+Het gevolg hiervan is dat gebruikers die een screenreader gebruiken, enkel de aparte beschrijving horen zonder verdere uitleg. Zo missen ze essentiële context om de website te kunnen begrijpen.
+
+Ik ga dus alle alt teksten op mijn website duidelijk maken. Geen korte omschrijving maar een volledige omschrijving.
+
+5. Er is geen light/dark mode op de website
+
+Op de website bevindt zich ook geen light of dark mode. Dit kan onhandig zijn voor gebruikers doe bijjvoorbeeld slecht tegen fel licht kunnen of die batterij willen besparen. Ik ga wel nog deze functie toevoegen op mijn website zodat deze nadelen verholpen zijn.
+
 </details>
 
 
@@ -104,24 +122,25 @@ Voorbeeld: Een afbeelding van een product of een instructie zonder alt-tekst maa
   <summary>uitwerken voor 1<sup>e</sup> voortgang</summary>
 
   ### Stand van zaken
-  Mijn code ziet er goed uit, ik moet vooral focussen op niet te veel classes gebruiken en veel nth of type's gaan gebruiken.
-
+Over het algemeen ziet mijn code er technisch goed uit: de structuur is overzichtelijk, de HTML is nog niet helemaal goed semantisch opgebouwd maar ik heb de CSS al wel goed toegepast met wat ik tot nu toe heb.
+Wat ik kan verbeteren, is het verminderen van het aantal classes en meer gebruikmaken van bijvoorbeeld :nth-of-type().
+Dit zorgt niet alleen voor betere code, maar draagt ook bij aan de toegankelijkheid en onderhoudbaarheid van de website.
 
   ### Agenda voor meeting
   samen met je groepje opstellen
 
-  | student 1      | student 2          | student 3    | student 4        |
-  | ---            | ---                | ---          | ---              |
-  | dit bespreken  | en dit             | en ik dit    | en dan ik dat    |
-  | en dat ook nog | dit als er tijd is | nog een punt | dit wil ik zeker |
-  | ...            | ...                | ...          | ...              |
-
+Student 1: Gaat controleren of de navigatie en headings logisch zijn opgebouwd.
+Student 2: Vraagt over het vergelijken van de code met de WCAG-checklist.
+Student 3: Bekijkt de responsive werking en media queries.
+Student 4: Vraagt feedback aan de docent over structuur.
 
   ### Verslag van meeting
-  - Letten op overbodige classes
-  - html ziet er goed uit
-  - Goed begin gemaakt
-
+- Letten op overbodige classes
+In de code gebruik ik op sommige plekken meer classes dan nodig is. Dat maakt de CSS minder overzichtelijk en zorgt voor herhaling in de code. Ik wil hier beter op letten door gebruik te maken van de juiste HTML-elementen en CSS-selectoren zoals :nth-of-type() in plaats van steeds nieuwe classnamen aan te maken. Dit houdt mijn code schoner, beter onderhoudbaar en beter leesbaar voor anderen.
+- De HTML ziet er goed uit
+De HTML-structuur is duidelijk en semantisch opgebouwd. Ik maak gebruik van logische elementen zoals <header>, <main>, <section>, <article> en <footer>. Dit zorgt ervoor dat de website goed te begrijpen is voor zowel zoekmachines als screenreaders. Ook is de volgorde van de content logisch opgebouwd, wat de toegankelijkheid en navigatie verbetert. Wel moet ik er nog voor zorgen dat alles op de juiste regel komt te staan.
+- Ik heb een goed begin gemaakt
+Mijn website heeft een sterke basis. De lay-out en opbouw zijn al grotendeels uitgewerkt en er wordt consistent gebruikgemaakt van het ontwerp en de stijl. Er zijn nog wel een hoop verbeterpunten, maar de fundering van de website is er al wel.
 
 </details>
 
@@ -135,25 +154,26 @@ Voorbeeld: Een afbeelding van een product of een instructie zonder alt-tekst maa
   <summary>uitwerken voor 2<sup>e</sup> voortgang</summary>
 
   ### Stand van zaken
-  Eerste gedeelte van de eerste website begint al erg te lijken op wat het moet zijn, ik moet toch gebruik maken van de afbeeldingen ipv screenshots.
+Het eerste gedeelte van de website begint al goed vorm te krijgen en komt wat meer in de buurt van het eindresultaat dat ik wil halen. De lay-out, typografie en structuur sluiten al mooi aan bij het originele ontwerp. Wel heb ik gemerkt dat ik in plaats van screenshots beter de echte afbeeldingen moet gebruiken die bij het ontwerp horen. Dit omdat de afbeeldingen veel meebewegen in het responsive gedeelte, en ik dit met screenshots niet mogelijk kan maken. Het is dus nu vooral een kwestie van de juiste visuele elementen toepassen en de details verder finetunen om verder te komen in het ontwerp.
 
 
   ### Agenda voor meeting
   samen met je groepje opstellen
 
-  | student 1      | student 2          | student 3    | student 4        |
-  | ---            | ---                | ---          | ---              |
-  | dit bespreken  | en dit             | en ik dit    | en dan ik dat    |
-  | en dat ook nog | dit als er tijd is | nog een punt | dit wil ik zeker |
-  | ...            | ...                | ...          | ...              |
+Student 1: Vraagt hoe de feedback goed wordt verwerkt in het einddocument.
+Student 2: Test de site met toetsenbord en screenreader
+Student 3: Vraagt naar de relevantie van de lettergrotes
 
 
   ### Verslag van meeting
   hier na afloop snel de uitkomsten van de meeting vastleggen
 
-  - Eerst alle html schrijven
-  - Meer nth of type gebruiken ipv classes
-  - Tweede pagina html alvast schrijven
+- Eerst alle HTML schrijven
+Voordat ik verderga met de styling, moet ik eerst de volledige HTML-structuur van de websites uitschrijven. Op die manier krijg ik een duidelijk overzicht van alle onderdelen en secties, wat het later makkelijker maakt om de CSS goed toe te passen. Door eerst de basis van de content en structuur neer te zetten, voorkom ik dat ik tijdens het stylen nog veel aanpassingen moet doen in de opbouw.
+- Meer :nth-of-type gebruiken in plaats van extra classes
+Ik ga proberen minder overbodige classes toe te voegen en vaker gebruik te maken van CSS-selectoren zoals :nth-of-type(). Dit maakt de code overzichtelijker, korter en gemakkelijker te onderhouden.
+- Tweede pagina HTML alvast schrijven
+Ik moet ook alvast beginnen met het uitschrijven van de HTML-structuur voor de tweede pagina. Hierdoor kan ik ervoor zorgen dat de opbouw en stijl consistent blijven tussen beide pagina’s. Ook kan ik op tijd controleren of bepaalde onderdelen hergebruikt kunnen worden, wat uiteindelijk tijd bespaart tijdens het coderen van de CSS.
 
 </details>
 
@@ -167,7 +187,30 @@ Voorbeeld: Een afbeelding van een product of een instructie zonder alt-tekst maa
   <summary>uitwerken na test in 9<sup>e</sup> werkgroep</summary>
 
   ### Bevindingen
-  Bij de tweede pagina gaat het ook al erg goed. Ik heb de html meer systematisch gemaakt maar moet hier ook goed op blijven letten.
+
+1. Goede semantische structuur
+
+De website maakt gebruik van een duidelijke en toegankelijke HTML-structuur met elementen zoals <header>, <main>, <section>, <footer> en <ul>. Dit zorgt ervoor dat screenreaders de inhoud beter kunnen interpreteren en de volgorde van de pagina goed kunnen voorlezen. Ook zijn er op de juiste plekken alt-teksten toegevoegd aan afbeeldingen. Deze beschrijven kort wat er op de afbeelding te zien is, zodat bezoekers die gebruikmaken van een screenreader dezelfde informatie krijgen als ziende gebruikers. 
+
+Wel kan dit op sommige punten nog wat verbeterd worden. Sommige alt-teksten zijn wat algemeen, terwijl een iets uitgebreidere omschrijving de toegankelijkheid nog verder zou verbeteren.
+
+2. Navigatie met toetsenbord werkt goed
+
+Alle interactieve elementen, zoals knoppen en links, zijn goed bereikbaar met het toetsenbord via de TAB-toets. De focus is goed zichtbaar, waardoor duidelijk wordt welk element op dat moment geselecteerd is. Dit is belangrijk voor gebruikers die niet met een muis navigeren.
+
+De focusstijl past ook goed binnen de huisstijl van de Pathé-website. Dit is een duidelijke verbetering ten opzichte van de originele Pathé-site, waar de focus minder zichtbaar en gebruiksvriendelijk is. Hierdoor is de navigatie op deze versie beter toegankelijk voor mensen met een visuele of motorische beperking.
+
+3. Kopstructuur is nog niet overal juist
+
+De kopvolgorde is grotendeels logisch opgebouwd, maar nog niet overal volledig correct. Momenteel zijn er secties waarin een <h2> ontbreekt (bijvoorbeeld een <h3> zonder voorafgaande <h2>). Dit is iets dat ik nog ga verbeteren. Dit zodat deze koppen wel voorgelezen gaan worden door screenreaders. Zo blijft de visuele lay-out strak, terwijl de toegankelijkheid voor screenreader-gebruikers verbeterd wordt.
+
+4. Responsief ontwerp werkt goed
+
+De website schaalt goed mee op verschillende schermformaten. Teksten, knoppen en afbeeldingen blijven goed leesbaar en de structuur blijft intact, ongeacht de schermgrootte. Afbeeldingen en tekstblokken passen zich netjes aan de breedte van het scherm aan, zonder dat de leesbaarheid of de verhouding verloren gaat. Dit is belangrijk voor zowel de gebruiksvriendelijkheid als de toegankelijkheid, omdat gebruikers niet horizontaal hoeven te scrollen of te zoomen om de inhoud te kunnen bekijken.
+
+5. Light/Dark mode moet nog worden toegevoegd
+
+Een volgende stap in het verbeteren van de toegankelijkheid is het toevoegen van een light/dark mode. Hiermee kunnen gebruikers zelf kiezen tussen een lichte of donkere weergave, afhankelijk van hun voorkeur. Deze functie draagt niet alleen bij aan betere leesbaarheid, maar helpt ook bij batterijbesparing.
 
 </details>
 
@@ -181,25 +224,27 @@ Voorbeeld: Een afbeelding van een product of een instructie zonder alt-tekst maa
   <summary>uitwerken voor 3<sup>e</sup> voortgang</summary>
 
   ### Stand van zaken
-  hier dit ging goed & dit was lastig (neem ook screenshots op van delen van je website en code)
+Bij de tweede pagina gaat het ook al erg goed. De HTML-structuur is hier duidelijker en consistenter opgebouwd dan in eerdere versies. Alle elementen zijn beter geordend en er wordt vooral gebruik gemaakt van scrollboxes. Ook heb ik geprobeerd om de HTML meer systematisch en overzichtelijk te maken door onnodige classes te verwijderen en vaker gebruik te maken van selectoren zoals nth-of-type. Wel kwam ik erachter dat door de complexiteit van de website er op veel gedeeltes wel echt classes nodig zijn.
 
 
   ### Agenda voor meeting
   samen met je groepje opstellen
 
-  | student 1      | student 2          | student 3    | student 4        |
-  | ---            | ---                | ---          | ---              |
-  | dit bespreken  | en dit             | en ik dit    | en dan ik dat    |
-  | en dat ook nog | dit als er tijd is | nog een punt | dit wil ik zeker |
-  | ...            | ...                | ...          | ...              |
-
+Student 1: Vragen over CSS opschonen en overbodige classes verwijderen
+Student 2: Hoe light/dark mode verder uitwerken en testen
+Student 3: Hoe alles inleverklaar maken
 
   ### Verslag van meeting
   hier na afloop snel de uitkomsten van de meeting vastleggen
 
-  - Beter systematisch te werk gaan
-  - Tweede pagina goed afmaken
-  - Javascript toevoegen
+- Beter systematisch te werk gaan
+In de laatste fase van het project wil ik nog systematischer te werk gaan. Dat betekent dat ik vooraf beter moet gaan plannen welke onderdelen ik toevoeg, in welke volgorde, en hoe ik de HTML, CSS en JavaScript logisch opbouw.
+
+- Tweede pagina goed afmaken
+De tweede pagina heeft al een sterke basis, maar er zijn nog een aantal punten die ik verder wil afwerken. Zo wil ik ervoor zorgen dat de HTML volledig semantisch correct is, dat alle teksten en afbeeldingen goed geschaald worden op verschillende schermformaten, en dat de toegankelijkheid hetzelfde is als de eerste pagina. Daarnaast let ik extra op consistentie tussen beide pagina’s, zodat de websites samen één geheel vormen.
+
+- JavaScript toevoegen
+De laatste stap is het toevoegen van JavaScript. Het doel hiervan is om mijn website nog dynamischer te maken.
 
 </details>
 
@@ -213,22 +258,31 @@ Voorbeeld: Een afbeelding van een product of een instructie zonder alt-tekst maa
   <summary>uitwerken voor eindgesprek</summary>
 
   ### Je uitkomst - karakteristiek screenshots:
-  <img src="readme-images/dummy-plaatje.jpg" width="375px" alt="uitomst opdracht 1">
-
+  <img src="readme-images/eindresultaat1.png" width="375px" alt="uitkomst scherm 1">
+  <img src="readme-images/eindresultaat2.png" width="375px" alt="uitkomst scherm 2">
 
   ### Dit ging goed/Heb ik geleerd: 
-  Tijdens dit project heb ik veel geleerd over het opzetten van een website en het structureren van code. Ik heb ontdekt hoe ik CSS efficiënt en overzichtelijk kan schrijven, waardoor het niet alleen makkelijker wordt om de stijl van een website aan te passen, maar ook om consistente ontwerpen te maken. Door CSS op een systematische manier te gebruiken, kan ik bijvoorbeeld herbruikbare klassen maken, kleuren en lettertypen centraal beheren met variabelen, en complexe lay-outs realiseren zonder dat de code onoverzichtelijk wordt.
-  Daarnaast heb ik geleerd hoe ik HTML gestructureerd en logisch kan opbouwen, wat essentieel is voor zowel de leesbaarheid van de code als de toegankelijkheid van de website. Ik begrijp nu beter hoe ik elementen zoals koppen, paragrafen, lijsten, secties en artikelen op een duidelijke manier kan organiseren, zodat een gebruiker de inhoud gemakkelijk kan volgen en een screenreader de pagina correct kan interpreteren.
-  Door deze systematische aanpak in zowel HTML als CSS kan ik websites ontwikkelen die niet alleen functioneel en mooi zijn, maar ook goed onderhouden kunnen worden. Het helpt me problemen sneller op te lossen, nieuwe onderdelen eenvoudiger toe te voegen en te zorgen dat de website consistent en professioneel oogt. Bovendien geeft het inzicht in hoe visuele styling en structuur samenwerken om een optimale gebruikerservaring te creëren.
+Tijdens dit project heb ik veel geleerd over het opzetten van een volledige website en het gestructureerd schrijven van code. In het begin lag mijn focus vooral op het vormgeven en het technisch laten werken van de pagina’s, maar hoe verder ik kwam in het project, hoe meer ik door had dat het belangrijk is om altijd systematisch te werk te gaan. Dit om goed het overzicht te houden, zeker toen mijn CSS heel erg lang werd. Ook ben ik erachter gekomen hoe slecht de toegankelijkheid is op de meeste websites en hoe ik dit zelf kan verbteren op de websites die ik zelf ga maken in de toekomst. Zo heb ik bijvoorbeeld gelet op een logische kopvolgorde en beschrijvende alt-teksten bij afbeeldingen, zodat de inhoud voor iedereen begrijpelijk blijft.
 
-  <img src="readme-images/screenshot5.png" width="375px" alt="top">
+Ik heb ontdekt hoe ik CSS efficiënt en overzichtelijk kan schrijven. Door logischer te werken en minder onnodige classes te gebruiken, blijft mijn code beter leesbaar en makkelijker aan te passen. Ik gebruik nu vaker nth-of-type in plaats van extra classes, en ik houd mijn stijl simpel door de meest voorkomende dingen (zoals lettertypes) al in de body toe te voegen. Al deze dingen maakt het eenvoudiger om later nog extra pagina's toe te voegen of de pagina aan te passen
 
+Daarnaast heb ik gewerkt aan de responsiviteit van de site, zodat alle onderdelen goed meeschalen op verschillende schermformaten. Dit was erg ingewikkeld en kosten een hoop tijd, ook omdat ik dit nog nooit heb gedaan, maar ik ben uiteindelijk erg trots op het resultaat. Ook heb ik geleerd hoe ik een dark/light mode kan toevoegen, zodat gebruikers zelf de weergave kunnen aanpassen voor comfort en energieverbruik.
+
+Tot slot heb een Javascript element toegevoegd wat simpel maar functioneel is. De opmaak hiervan was nog vrij ingewikkeld, mede door een knop die niet wilde verplaatsen, maar na een hoop experimenteren en uitproberen is het uiteindelijk goed gelukt.
+
+Door deze aanpak begrijp ik nu beter hoe structuur, stijl en toegankelijkheid samenwerken om een gebruiksvriendelijke, professionele website te vormen. Ik heb geleerd dat goed webdesign niet alleen draait om hoe iets eruitziet, maar vooral om hoe prettig en begrijpelijk het werkt voor iedere gebruiker.
+
+  <img src="readme-images/ginggoedfoto.png" width="375px" alt="geenbummer">
 
   ### Dit was lastig/Is niet gelukt:
-  Helaas is de pop-up op de website niet helemaal naar behoren afgerond. Hoewel ik de basisfunctionaliteit heb opgezet, werkte deze niet helemaal zoals ik had verwacht, waardoor hij niet volledig functioneel op de pagina verscheen. Daarnaast zijn de eerste en tweede footers mij ook niet volledig gelukt. De code hiervoor bleek complexer dan ik aanvankelijk had ingeschat, met name omdat het gebruik van flexbox, positionering en styling van meerdere elementen tegelijk veel aandacht en precisie vereist. Door tijdsgebrek was het helaas niet mogelijk om deze onderdelen helemaal af te maken of volledig te testen.
-  Ik heb echter wel veel geleerd van het proces. Het werken aan de pop-up en de footers heeft mijn begrip van HTML-structuur, CSS-lay-outs en dynamische functionaliteit met JavaScript vergroot. Hoewel het eindresultaat nog niet volledig was, heeft het mij laten zien waar ik nog extra oefening in nodig heb en welke uitdagingen erbij komen kijken om een professionele, interactieve website te maken.
+Het is mij helaas niet gelukt om de footer automatisch te laten veranderen naar een header wanneer de website wordt bekeken op laptopformaat. Mijn bedoeling was dat de onderbalk zich bij grotere schermen bovenaan zou positioneren en dan zou veranderen, zodat het ontwerp beter zou aansluiten bij de desktopversie van de site.
 
-  <img src="readme-images/screenshot6.png" width="375px" alt="bummer">
+Ik heb geprobeerd dit te doen met de CSS media queries en aanpassingen in de positionering, maar omdat de footer vastgeplakt is aan de onderkant van de pagina met position: fixed, en er een hoop andere dingen op de website helemaal gingen veranderen, werkte het niet goed samen met de rest van de layout.
+
+Hoewel het niet is gelukt om dit onderdeel volledig te laten werken, heb ik hier wel veel van geleerd. Ik ga de volgende keer dit soort dingen eerder al maken, zodat er nog veel speling mogelijk is op de pagina. Omdat ik dit nu had uitgesteld tot het laatste moment werd het te ingewikkeld.
+
+  <img src="readme-images/gingnietgoedfoto.png" width="375px" alt="bummer">
+
 </details>
 
 
@@ -249,11 +303,11 @@ Voorbeeld: Een afbeelding van een product of een instructie zonder alt-tekst maa
   3. MDN Web Docs: Using Media Queries
   4. DN Web Docs: ::before
   5. CSS Tricks: Scrolling and Overflow
-  6. ChatGPT: Waarom gebruik je flex: 0 0 auto in een horizontale scroll-lijst?”
-  7. ChatGPT: Hoe positioneer ik een element in het midden van de pagina met absolute positioning?
-  8. ChatGPT: Wat is het verschil tussen position: relative en absolute en wanneer gebruik ik z-index?
-  9. ChatGPT: Hoe gebruik ik ::before en ::after om een overlay of gradient te maken?
-  10. ChatGPT: Wat is het verschil tussen een pseudo-element en een gewone div?
+  6. MDN Web Docs: prefers-color-scheme – uitleg over hoe je light/dark mode kunt instellen met media queries.
+  7. CSS Tricks: Position Sticky and Fixed – vergelijking tussen position: sticky, absolute en fixed in verschillende situaties.
+  8. ChatGPT: Waarom gebruik je flex: 0 0 auto in een horizontale scroll-lijst?
+  9. ChatGPT: Hoe positioneer ik een element in het midden van de pagina met absolute positioning?
+  10. ChatGPT: Wat is het verschil tussen position: relative en absolute en wanneer gebruik ik z-index?
   11. ChatGPT: Hoe kan ik de grootte van afbeeldingen en tekst responsive maken?
   12. ChatGPT: Leg uit hoe box-shadow werkt en welke waardes ik kan aanpassen voor diepte-effect?
   13. ChatGPT: Hoe kan ik een subtiel schaduw-effect geven zonder dat het te opvallend is?
@@ -261,5 +315,7 @@ Voorbeeld: Een afbeelding van een product of een instructie zonder alt-tekst maa
   15. ChatGPT: Hoe maak ik een gradient overlay over een afbeelding?
   16. ChatGPT: Hoe kan ik een element laten verschijnen als je naar beneden scrollt?
   17. ChatGPT: Hoe maak ik een fixed element dat boven andere content blijft staan?
+  18. ChatGPT: Hoe voeg ik een dark/light mode toe met CSS variabelen?
+  19. ChatGPT: Hoe werkt :focus?
 
 </details>

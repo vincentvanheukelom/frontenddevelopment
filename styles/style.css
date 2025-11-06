@@ -14,15 +14,26 @@
 /* CUSTOM PROPERTIES */
 /*********************/
 :root {
-	/* startje */
-	--color-text:#111;
-	--color-background:#eee;
+  --color-bg: #f7f7f7;
+  --color-text: #222;
+  --color-accent: #ffc426;   
+  --color-footer-bg: #000;
+  --color-footer-text: #fff;
 }
 
+@media (prefers-color-scheme: dark){
+  :root {
+    --color-bg: #1a1a1a;
+    --color-text: #f7f7f7;
+    --color-accent: #ffc426;
+    --color-footer-bg: #000;
+    --color-footer-text: #fff;
+  }
+}
 
-
-
-
+/* MDN Web Docs: prefers-color-scheme */
+/* ChatGPT: Hoe voeg ik een dark/light mode toe met CSS variabelen? */
+/* MDN Web Docs: prefers-color-scheme – uitleg over hoe je light/dark mode kunt instellen met media queries. */
 
 
 /****************/
@@ -33,12 +44,11 @@
 
 body {
   margin: 0;
-  background-color: #f7f7f7;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
   font-style: normal;
   line-height: 1.5;
-  color: #222;
 }
 
 header {
@@ -62,6 +72,7 @@ header img {
   vertical-align: bottom;
 }
 
+/* CSS Tricks: A Complete Guide to Flexbox */
 
 button {
   cursor: pointer;
@@ -85,7 +96,6 @@ main {
   width: 100%;
   padding: 0 24px;
 }
-
 
 
 h1 {
@@ -113,15 +123,15 @@ main a {
 	margin: 0 auto;
 	margin-bottom: 15px;
 	vertical-align: middle;
-    cursor: pointer;
-    padding: 10px 14px;
-    border: 2px solid transparent;
-    border-radius: 50px;
+  cursor: pointer;
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: 50px;
 	color: #000;
-    background-color: #ffc426;
+  background-color: #ffc426;
 	text-decoration: none;
-    font-family: "montserrat", sans-serif;
-    text-align: center;
+  font-family: "montserrat", sans-serif;
+  text-align: center;
 	font-size: 1rem;
 	font-weight: 600;
 	box-shadow: 0 25px 15px -20px rgba(0, 0, 0, .1), 0 30px 30px -20px rgba(255, 196, 38, .3);
@@ -146,6 +156,8 @@ img.middenfoto {
   max-width: 848px;
 }
 
+/* ChatGPT: Hoe positioneer ik een element in het midden van de pagina met absolute positioning? */
+
 img.achtergrondfoto {
   display: block;
   position: relative;
@@ -153,6 +165,10 @@ img.achtergrondfoto {
   box-shadow: 0 8px 10px -10px rgba(0, 0, 0, .7), 0 20px 30px -10px rgba(0, 0, 0, .5);
   z-index: -2;
 }
+
+/* ChatGPT: Leg uit hoe box-shadow werkt en welke waardes ik kan aanpassen voor diepte-effect? */
+/* ChatGPT: Hoe kan ik een subtiel schaduw-effect geven zonder dat het te opvallend is? */
+/* ChatGPT: Wat is het verschil tussen position: relative en absolute en wanneer gebruik ik z-index? */
 
 img.achtergrondfoto:nth-of-type(2) {
   width: 80px;
@@ -166,6 +182,8 @@ img.achtergrondfoto:nth-of-type(3) {
   margin-top: 200px;
 }
 
+/* ChatGPT: Hoe kan ik de grootte van afbeeldingen en tekst responsive maken? */
+
 article {
 	position: relative;
 	display: block;
@@ -173,7 +191,7 @@ article {
   padding: 16px 24px;
 	z-index: 1;
 	max-width: 30rem;
-	background-color: #fff;
+	background-color: var(--color-bg);
 	height: auto;
 	margin-top: 1em;
 	padding-bottom: 2em;
@@ -239,6 +257,9 @@ p.tweedebox {
   flex: 0 0 auto; 
 }
 
+/* ChatGPT: Waarom gebruik je flex: 0 0 auto in een horizontale scroll-lijst? */
+/* CSS Tricks: A Complete Guide to Flexbox */
+
 .backgroundimage ul li img{
   display: block;
   width: 327px;
@@ -294,6 +315,9 @@ p.tweedebox {
   z-index: 1;
 }
 
+/* MDN Web Docs: ::before */
+/* ChatGPT: Hoe maak ik een gradient overlay over een afbeelding? */
+
 .backgroundimage ul li p {
   position: absolute;
   bottom: 7.3em;
@@ -307,7 +331,6 @@ p.tweedebox {
   color: white;
   opacity: 0.8;
 }
-
 
 .backgroundimage ul li:nth-of-type(2) p {
   bottom: 4rem;
@@ -326,6 +349,9 @@ p.tweedebox {
   color: white;
   z-index: 2;
 }
+
+/* CSS Tricks: Scrolling and Overflow  */
+/* ChatGPT: Hoe maak ik een horizontale scrollbare lijst met CSS? */
 
 .boxachtergrond {
   position: relative;
@@ -368,6 +394,9 @@ p.tweedebox {
   z-index: -1;
 }
 
+/* ChatGPT: Hoe maak ik een fixed element dat boven andere content blijft staan? */
+/* CSS Tricks: Position Sticky and Fixed – vergelijking tussen position: sticky, absolute en fixed in verschillende situaties. */
+
 .applebutton {
   background-color: transparent;
   margin-top: 7rem;
@@ -396,9 +425,9 @@ footer {
   align-items: center;
   text-align: center;
   padding-top: 30px;
-  max-width: 90rem;
+  max-width: 100%;
   width: 100%;
-  padding: 0 24px;
+  padding: 0;
 }
 
 footer img {
@@ -414,13 +443,47 @@ footer ul {
   list-style: none;
   color: #000;
   line-height: 2rem;
+  margin-bottom: 3rem;
+}
+
+footer ul li {
   margin-bottom: 15px;
 }
 
 footer ul a {
-    color: #000;
+    color: var(--color-text);
     text-decoration: none;
     font-weight: 600;
+}
+
+.tweedefooter {
+  background-color: #000;
+  width: 100%;
+  padding: 0 0;
+}
+
+.tweedefooter ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; 
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tweedefooter a {
+  color: #fff;
+  flex-direction: row;
+  font-weight: 300;
+  opacity: 50%;
+  font-size: 12px;
+}
+
+.tweedefooter p {
+  color: #fff;
+  font-weight: 300;
+  opacity: 50%;
+  font-size: 12px;
+  margin-bottom: 1rem;
 }
 
 @media (min-width: 768px) {
@@ -440,6 +503,7 @@ footer ul a {
   article {
     max-width: 100%;
     background-color: #f7f7f7;
+    max-height: 620.8px;
   }
   article:nth-of-type(1) {
     margin-top: 10rem;
@@ -467,15 +531,16 @@ footer ul a {
   h2 {
     font-size: 3.8rem;
     margin-bottom: 20px;
+    line-height: 1;
   }
   p {
     font-size: 1.3rem;
-    line-height: 1.8;
+    line-height: 1;
   }
-  h2.tweedebox {
+  .tweedebox h2{
     max-width: 25rem;
   }
-  p.tweedebox {
+  .tweedebox p{
     max-width: 30rem;
   }
   .boxachtergrond article {
@@ -511,16 +576,54 @@ footer ul a {
   }
   .applebutton {
     margin-top: 7rem;
+    margin-right: 0;
   }
   .googlebutton {
     margin-top: 7rem;
-    margin-left: -30rem;
+    margin-left: 0;
+  }
+  footer img {
+    width: 83px;
+    height: 36px;
+    padding-top: 0;
+    margin-top: 10.5rem;
+    margin-left: 4.5rem;
+    margin-right: 10rem;
+  }
+  footer ul {
+  margin-top: 10rem;
+  display: flex;
+  flex-wrap: wrap;     
+  justify-content: right;
+  margin-right: 3.5rem;
+  font-weight: 200;
+  }
+  footer ul li {
+    padding-right: 2rem;
+    margin-bottom: 15px;
+  }
+  .tweedefooter ul {
+    justify-content: right;
+    margin-right: 1rem;
+    margin-bottom: 0;
+    margin-top: 1rem;
+  }
+  .tweedefooter a {
+    font-size: 16px;
+  }
+  .tweedefooter p {
+    display: flex;
+    margin-bottom: 0;
+    margin-top: 1.5rem;
+    font-size: 16px;
   }
 }
 
+/* MDN Web Docs: Using Media Queries */
+
 .tweedebody {
-  background-color:  #1a1a1a;
-  color: #fff;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 .tweedebody header {
@@ -638,6 +741,8 @@ section:nth-of-type(2) .scrollbox ul {
   border-radius: 5px;
 }
 
+/* MDN Web Docs: border-radius */
+
 section:nth-of-type(2) .scrollbox img,
 section:nth-of-type(4) .scrollbox img {
   width: 132px;
@@ -732,11 +837,49 @@ section:nth-of-type(4) .scrollbox p {
   color: #000;
 }
 
-.tweedebody footer ul a {
-  display: flex;
+.telefoonfooter {
+  display: flex;               
+  justify-content: center;    
+  align-items: center;         
+  gap: 1rem; 
+  height: 77px;
+  background-color: #1a1a1a;
+  position: fixed;       
+  bottom: 0;                        
+  width: 100%;           
+  z-index: 9999;
+  margin-left: -15px;
+}
+
+.telefoonfooter a{
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+  margin-top: 0;
+  flex-direction: column;
+}
+
+.telefoonfooter img {
+  width: 60px;
+}
+
+.tweedebody footer {
+  padding: 0;
+}
+
+.tweedebody footer ul li a {
+  color: var(--color-text);
   justify-content: center;
-  color: #fff;
+  width: 100%;
+  margin-top: 0;
+}
+
+.tweedebody footer p {
+  margin-top: 1.5rem;
+  opacity: .5;
   text-align: center;
+  margin-bottom: 77px;
 }
 
 @media (min-width: 768px) {
@@ -771,14 +914,24 @@ section:nth-of-type(4) .scrollbox p {
   width: 210px;
   margin-left: 1em;
 }
+
+.telefoonfooter {
+  display: none;
+}
+
+.tweedebody footer p {
+  margin-bottom: 0;
+}
 }
 
 
 .banner {
-  display: none;
+  display: flex;
   position: fixed;
+  justify-content: space-between;
   bottom: 1em;
-  left: 1em;
+  left: 50%;
+  transform: translateX(-50%);
   width: 95%;
   height: 77px;
   background-color: #ffffff;
@@ -803,4 +956,68 @@ section:nth-of-type(4) .scrollbox p {
   opacity: .5;
   text-align: left;
   margin-left: 0.5em;
+  margin-bottom: 0;
 }
+
+.banner a {
+  display: flex;
+  position: absolute;
+  width: 108px;
+  font-size: 12px;
+  top: 50%;             
+  right: 1rem;                
+  transform: translateY(-50%);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .banner {
+   height: 90px;
+   padding: 20px;
+   width: 768px;
+   bottom: 2rem;
+  }
+  .banner h2 {
+    font-size: 19px;
+    margin-left: 0.17rem;
+    margin-bottom: -15px;
+    margin-top: 5px;
+  }
+  .banner p {
+    margin-top: 20px;
+    font-size: 14px;
+    margin-left: 0.17rem
+  }
+  .banner a {
+    width: 185px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 485px) {
+  .banner h2 {
+    max-width: 13rem;
+    margin-top: 5px
+  }
+  .banner p {
+    margin-top: 2px;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #ffc426; 
+  outline-offset: 2px;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* MDN Web Docs: :focus-visible */
+/* ChatGPT: Hoe test ik focus states en toetsenbordnavigatie? */
