@@ -44,8 +44,8 @@
 
 body {
   margin: 0;
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: #f7f7f7;
+  color: #222;
   font-family: "Montserrat", sans-serif;
   font-style: normal;
   line-height: 1.5;
@@ -191,7 +191,7 @@ article {
   padding: 16px 24px;
 	z-index: 1;
 	max-width: 30rem;
-	background-color: var(--color-bg);
+	background-color: #fff;
 	height: auto;
 	margin-top: 1em;
 	padding-bottom: 2em;
@@ -451,7 +451,7 @@ footer ul li {
 }
 
 footer ul a {
-    color: var(--color-text);
+    color: #222;
     text-decoration: none;
     font-weight: 600;
 }
@@ -622,8 +622,8 @@ footer ul a {
 /* MDN Web Docs: Using Media Queries */
 
 .tweedebody {
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: #1a1a1a;
+  color: #f7f7f7;
 }
 
 .tweedebody header {
@@ -869,7 +869,7 @@ section:nth-of-type(4) .scrollbox p {
 }
 
 .tweedebody footer ul li a {
-  color: var(--color-text);
+  color: #fff;
   justify-content: center;
   width: 100%;
   margin-top: 0;
@@ -1017,6 +1017,10 @@ button:focus-visible {
 a:focus:not(:focus-visible),
 button:focus:not(:focus-visible) {
   outline: none;
+}
+
+#banner {
+  display: none;
 }
 
 /* MDN Web Docs: :focus-visible */
